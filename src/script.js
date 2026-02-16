@@ -20,8 +20,79 @@ const scene = new THREE.Scene()
  * Textures
  */
 const textureLoader = new THREE.TextureLoader()
+const particleTexture = textureLoader.load('./textures/particles/8.png')
+
 const matcapTexture = textureLoader.load('textures/matcaps/8.png')
 matcapTexture.colorSpace = THREE.SRGBColorSpace
+
+/**
+ * Particles
+ */
+// Geometry
+// Star type 1
+const particlesGeometry = new THREE.BufferGeometry()
+const count = 500
+const positions = new Float32Array(count * 3)
+
+for(let i = 0; i < count * 3; i++) {
+    positions[i] = (Math.random() - 0.5) * 10
+}
+
+particlesGeometry.setAttribute(
+    'position',
+    new THREE.BufferAttribute(positions, 3)
+)
+
+// Material
+const particlesMaterial = new THREE.PointsMaterial({
+    transparent: true,
+    // blending: THREE.AdditiveBlending
+})
+particlesMaterial.size = 0.3
+particlesMaterial.sizeAttenuation = true
+particlesMaterial.color = new THREE.Color('#dbb76e')
+// particlesMaterial.map = particleTexture
+particlesMaterial.alphaMap = particleTexture
+particlesMaterial.depthTest = false
+particlesMaterial.depthWrite = false
+
+// Points
+const particles = new THREE.Points(particlesGeometry, particlesMaterial)
+scene.add(particles)
+
+// Star type 2
+const particleTexture2 = textureLoader.load('./textures/particles/4.png')
+
+const particlesGeometry2 = new THREE.BufferGeometry()
+const count2 = 700
+const positions2 = new Float32Array(count2 * 3)
+
+for(let i = 0; i < count * 3; i++) {
+    positions2[i] = (Math.random() - 0.5) * 10
+}
+
+particlesGeometry2.setAttribute(
+    'position',
+    new THREE.BufferAttribute(positions2, 3)
+)
+
+// Material
+const particlesMaterial2 = new THREE.PointsMaterial({
+    transparent: true,
+    // blending: THREE.AdditiveBlending
+})
+particlesMaterial2.size = 0.2
+particlesMaterial2.sizeAttenuation = true
+particlesMaterial2.color = new THREE.Color('#459091')
+// particlesMaterial2.map = particleTexture2
+particlesMaterial2.alphaMap = particleTexture2
+// particlesMaterial2.depthTest = false
+particlesMaterial2.depthWrite = false
+
+
+// Points
+const particles2 = new THREE.Points(particlesGeometry2, particlesMaterial2)
+scene.add(particles2)
 
 /**
  * Fonts
@@ -37,7 +108,7 @@ fontLoader.load(
 
         // Text
         const textGeometry = new TextGeometry(
-            'Heidi Cone',
+            'Hello, little star...',
             {
                 font: font,
                 size: 0.5,
@@ -54,23 +125,6 @@ fontLoader.load(
 
         const text = new THREE.Mesh(textGeometry, material)
         scene.add(text)
-
-        // Donuts
-        const donutGeometry = new THREE.TorusGeometry(0.3, 0.2, 32, 64)
-
-        for(let i = 0; i < 100; i++)
-        {
-            const donut = new THREE.Mesh(donutGeometry, material)
-            donut.position.x = (Math.random() - 0.5) * 10
-            donut.position.y = (Math.random() - 0.5) * 10
-            donut.position.z = (Math.random() - 0.5) * 10
-            donut.rotation.x = Math.random() * Math.PI
-            donut.rotation.y = Math.random() * Math.PI
-            const scale = Math.random()
-            donut.scale.set(scale, scale, scale)
-
-            scene.add(donut)
-        }
     }
 )
 

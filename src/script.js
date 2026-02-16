@@ -31,30 +31,35 @@ matcapTexture.colorSpace = THREE.SRGBColorSpace
 // Geometry
 // Star type 1
 const particlesGeometry = new THREE.BufferGeometry()
-const count = 500
+const count = 2000
 const positions = new Float32Array(count * 3)
+const colors = new Float32Array(count * 3)
 
 for(let i = 0; i < count * 3; i++) {
     positions[i] = (Math.random() - 0.5) * 10
+    colors[i] = Math.random()
 }
 
 particlesGeometry.setAttribute(
     'position',
     new THREE.BufferAttribute(positions, 3)
 )
+particlesGeometry.setAttribute(
+    'color',
+    new THREE.BufferAttribute(colors, 3)
+)
 
 // Material
 const particlesMaterial = new THREE.PointsMaterial({
     transparent: true,
-    // blending: THREE.AdditiveBlending
 })
 particlesMaterial.size = 0.3
 particlesMaterial.sizeAttenuation = true
 particlesMaterial.color = new THREE.Color('#dbb76e')
-// particlesMaterial.map = particleTexture
 particlesMaterial.alphaMap = particleTexture
 particlesMaterial.depthTest = false
 particlesMaterial.depthWrite = false
+particlesMaterial.vertexColors = true
 
 // Points
 const particles = new THREE.Points(particlesGeometry, particlesMaterial)
@@ -79,20 +84,17 @@ particlesGeometry2.setAttribute(
 // Material
 const particlesMaterial2 = new THREE.PointsMaterial({
     transparent: true,
-    // blending: THREE.AdditiveBlending
 })
 particlesMaterial2.size = 0.2
 particlesMaterial2.sizeAttenuation = true
 particlesMaterial2.color = new THREE.Color('#459091')
-// particlesMaterial2.map = particleTexture2
 particlesMaterial2.alphaMap = particleTexture2
-// particlesMaterial2.depthTest = false
 particlesMaterial2.depthWrite = false
-
+particlesMaterial2.vertexColors = true
 
 // Points
 const particles2 = new THREE.Points(particlesGeometry2, particlesMaterial2)
-scene.add(particles2)
+// scene.add(particles2)
 
 /**
  * Fonts
@@ -125,6 +127,7 @@ fontLoader.load(
 
         const text = new THREE.Mesh(textGeometry, material)
         scene.add(text)
+
     }
 )
 
